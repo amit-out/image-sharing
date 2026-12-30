@@ -28,7 +28,7 @@ const Feed = () => {
                 </div>
             ))
     ) :(
-    <h1>Feed</h1>
+    <p className='empty-state'>No posts yet.</p>
     )
 }
     </section>

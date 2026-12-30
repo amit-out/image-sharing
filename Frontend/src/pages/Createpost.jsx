@@ -32,7 +32,7 @@ const  Createpost = ()=> {
             <button type='submit'>Submit</button>
         </form>
 
-        </section> // 
+        </section>
 
   )
 }

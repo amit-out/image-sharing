@@ -6,76 +6,163 @@
 
 html, body, #root {
     width: 100%;
-    height: 100%;
+    min-height: 100%;
 }
 
-html{
+html {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  color: #18181b;
+  background-color: #fafafa;
 }
 
-.create-post-section{
+.navbar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e4e4e7;
+}
+
+.navbar-brand {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #18181b;
+  text-decoration: none;
+}
+
+.navbar-links {
+  display: flex;
+  gap: 16px;
+}
+
+.navbar-links a {
+  font-size: 0.9rem;
+  color: #71717a;
+  text-decoration: none;
+  padding-bottom: 2px;
+  transition: color 0.15s ease;
+}
+
+.navbar-links a:hover,
+.navbar-links a.active {
+  color: #18181b;
+  font-weight: 500;
+}
+
+.create-post-section {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap : 20px;
-  height: 100%;
+  gap: 20px;
+  min-height: calc(100vh - 53px);
   width: 100%;
-  background-color: #f0f2f5;
-} 
-.create-post-section form {
-display: flex;
-flex-direction: column;
-align-items: center;
-justify-content: center;
-background-color: white;
-padding: 20px;
-border-radius: 8px;
-box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-.create-post-section input, textarea{
-  width: 300px;
-  margin: 10pz 0;
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-}
-.create-post-section button{
-  padding: 10px 20px;
-  background-color: #4CAF50;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer; 
+  padding: 32px 16px;
+  background-color: #fafafa;
 }
 
-.feed-section{
+.create-post-section h1 {
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.create-post-section form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 380px;
+  background-color: #ffffff;
+  padding: 28px;
+  border: 1px solid #e4e4e7;
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.create-post-section input,
+.create-post-section textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: #18181b;
+  background-color: #fafafa;
+  border: 1px solid #d4d4d8;
+  border-radius: 6px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.create-post-section input:focus,
+.create-post-section textarea:focus {
+  border-color: #18181b;
+  background-color: #ffffff;
+}
+
+.create-post-section button {
+  width: 100%;
+  margin-top: 4px;
+  padding: 10px 20px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  background-color: #18181b;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.create-post-section button:hover {
+  background-color: #27272a;
+}
+
+.feed-section {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: start;
-  gap:20px;
-  height: 100%;
+  justify-content: flex-start;
+  gap: 20px;
+  min-height: calc(100vh - 53px);
   width: 100%;
-  background-color: #f0f2f5;
-  padding:20px;
+  background-color: #fafafa;
+  padding: 32px 16px 48px;
 }
 
 .post-card {
-  background-color: white;
-  padding: 20px;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  width: 400px;
-  margin-bottom: 20px;
+  background-color: #ffffff;
+  border: 1px solid #e4e4e7;
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  width: 100%;
+  max-width: 480px;
+  overflow: hidden;
 }
 
-.post-card img{
-  max-width: 100%;
-  border-radius: 8px;
-  margin-top: 10px;
+.post-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 520px;
+  object-fit: cover;
 }
 
-.post-card h3{
+.post-card p {
+  padding: 14px 16px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #27272a;
+}
+
+.post-card h3 {
   margin-bottom: 10px;
+}
+
+.empty-state {
+  color: #71717a;
+  font-size: 0.95rem;
+  margin-top: 40px;
 }
